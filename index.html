@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agroveterinaria | Cámara de Cañeros Zona Sur</title>
+
+<style>
+:root{
+  --green:#1f6b3a;
+  --dark:#0f1a14;
+  --light:#f4f6f5;
+  --card:#ffffff;
+  --text:#1a1a1a;
+  --muted:#666;
+}
+
+body.dark{
+  --light:#0f1a14;
+  --card:#1a1a1a;
+  --text:#ffffff;
+  --muted:#aaa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(15,26,20,.9);
+  color:#fff;
+  z-index:100;
+}
+
+.nav{
+  max-width:1400px;
+  margin:auto;
+  padding:18px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.nav ul{
+  list-style:none;
+  display:flex;
+  gap:30px;
+}
+
+.nav li{
+  cursor:pointer;
+}
+
+.nav button{
+  background:none;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.4);
+  padding:6px 12px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  transition:background-image 1s ease-in-out;
+}
+
+.hero-content{
+  max-width:800px;
+  margin-left:10%;
+  color:#fff;
+}
+
+.hero h1{
+  font-size:4rem;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:1.2rem;
+  max-width:600px;
+}
+
+/* SECTIONS */
+section{
+  padding:120px 10%;
+}
+
+.alt{
+  background:#ffffff;
+}
+
+h2{
+  font-size:2.6rem;
+  margin-bottom:40px;
+}
+
+/* ABOUT */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+}
+
+/* SERVICES */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.service{
+  background:var(--card);
+  padding:35px;
+  border-left:6px solid var(--green);
+}
+
+/* STORE */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.product{
+  background:var(--card);
+  padding:20px;
+}
+
+.product img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.product button{
+  margin-top:15px;
+  width:100%;
+  padding:12px;
+  background:var(--green);
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+/* CART */
+.cart{
+  position:fixed;
+  top:0;
+  right:-360px;
+  width:340px;
+  height:100%;
+  background:var(--card);
+  padding:25px;
+  box-shadow:-5px 0 15px rgba(0,0,0,.2);
+  transition:.3s;
+  z-index:200;
+}
+
+.cart.open{right:0}
+
+.cart ul{
+  list-style:none;
+  margin:20px 0;
+}
+
+.cart button{
+  width:100%;
+  padding:12px;
+  background:var(--green);
+  color:#fff;
+  border:none;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:300;
+}
+
+.modal-content{
+  background:var(--card);
+  padding:30px;
+  width:90%;
+  max-width:400px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  background:#25d366;
+  color:#fff;
+  padding:14px;
+  border-radius:50%;
+  font-size:22px;
+}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  color:#aaa;
+  padding:50px;
+  text-align:center;
+}
+
+/* ANIMATIONS */
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:.8s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero h1{font-size:2.4rem}
+  .about-grid{grid-template-columns:1fr}
+  .nav ul{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <strong>Cámara de Cañeros Zona Sur</strong>
+    <ul>
+      <li>Inicio</li>
+      <li>Nosotros</li>
+      <li>Tienda</li>
+      <li>Contacto</li>
+    </ul>
+    <div>
+      <button onclick="toggleMode()">Modo</button>
+      <button onclick="toggleCart()">🛒</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Agroveterinaria<br>Zona Sur</h1>
+    <p>
+      Servicios veterinarios, asesoría técnica
+      e insumos agropecuarios para el productor rural.
+    </p>
+  </div>
+</section>
+
+<section class="alt fade">
+<h2>Acerca de nosotros</h2>
+<div class="about-grid">
+  <p>
+    La Cámara de Cañeros de la Zona Sur es una institución con
+    amplia trayectoria en el fortalecimiento del sector agropecuario.
+    Nuestra agroveterinaria brinda soluciones reales al productor.
+  </p>
+  <p>
+    Trabajamos con enfoque técnico, humano y sostenible,
+    apoyando la productividad, la salud animal
+    y el desarrollo regional.
+  </p>
+</div>
+</section>
+
+<section class="fade">
+<h2>Servicios</h2>
+<div class="services">
+  <div class="service">Consulta veterinaria</div>
+  <div class="service">Vacunación y control sanitario</div>
+  <div class="service">Insumos agropecuarios</div>
+  <div class="service">Implementos para finca</div>
+</div>
+</section>
+
+<section class="alt fade">
+<h2>Tienda agropecuaria</h2>
+<div class="products">
+  <div class="product">
+    <img src="https://source.unsplash.com/600x400/?cattle,feed">
+    <button onclick="add('Alimento ganado',12000)">Agregar ₡12.000</button>
+  </div>
+  <div class="product">
+    <img src="https://source.unsplash.com/600x400/?farm,tools">
+    <button onclick="add('Implementos de finca',20000)">Agregar ₡20.000</button>
+  </div>
+</div>
+</section>
+
+<section class="fade">
+<h2>Contacto</h2>
+<p>Pérez Zeledón • Tel: 8888-8888 • info@camaracaneros.cr</p>
+</section>
+
+<footer>
+© Cámara de Cañeros Zona Sur – Agroveterinaria institucional
+</footer>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h3>Carrito</h3>
+<ul id="items"></ul>
+<p>Total ₡<span id="total">0</span></p>
+<button onclick="checkout()">Finalizar compra</button>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Checkout (Simulado)</h3>
+    <input placeholder="Nombre"><br><br>
+    <input placeholder="Correo"><br><br>
+    <button onclick="closeModal()">Confirmar pedido</button>
+  </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/50688888888" target="_blank">💬</a>
+
+<script>
+/* HERO IMAGES */
+const hero=document.querySelector(".hero");
+function cambiarImagen(){
+  hero.style.backgroundImage=
+  `linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.4)),
+   url("https://source.unsplash.com/1920x1080/?agriculture,farm,cattle&sig=${Date.now()}")`;
+}
+cambiarImagen();
+setInterval(cambiarImagen,9000);
+
+/* CART */
+let total=0;
+function add(n,p){
+  const li=document.createElement("li");
+  li.textContent=`${n} ₡${p}`;
+  items.appendChild(li);
+  total+=p;
+  totalEl.textContent=total;
+}
+function toggleCart(){cart.classList.toggle("open")}
+function checkout(){modal.style.display="flex"}
+function closeModal(){
+  modal.style.display="none";
+  alert("Pedido enviado (simulado)");
+}
+
+/* MODE */
+function toggleMode(){document.body.classList.toggle("dark")}
+
+/* ANIMATIONS */
+const fades=document.querySelectorAll(".fade");
+window.addEventListener("scroll",()=>{
+  fades.forEach(f=>{
+    if(f.getBoundingClientRect().top<window.innerHeight-100){
+      f.classList.add("show");
+    }
+  });
+});
+
+const cart=document.getElementById("cart");
+const items=document.getElementById("items");
+const totalEl=document.getElementById("total");
+const modal=document.getElementById("modal");
+</script>
+
+</body>
+</html>
